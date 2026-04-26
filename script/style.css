@@ -1,0 +1,155 @@
+* {
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #75bfff, #eef6ff);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card {
+    background: white;
+    width: 600px;
+    padding: 30px;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+h1 {
+    text-align: center;
+    width: 300px;
+    height: 60px;
+    border-radius: 24px;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(0,0,0,0.15);
+    background: transparent;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.h1:hover {
+    transform: scale(1.1);
+    border: 0 12px 28px rgba(0,0,0,0.25);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.h1 .tooltip {
+    position: absolute;
+    bottom: -28px; /* jarak dari icon */
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.8);
+    color: #fff;
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    opacity: 0;
+    pointer-events: none; /* biar ga ganggu klik */
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.h1:hover .tooltip {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-4px);
+    transition: opacity 0.3s ease, transform 0.3s ease; /* gerak sedikit ke atas */
+}
+
+.subtitle {
+    color: #555;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.desc {
+    font-size: 14px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.info p {
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+.social {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.game {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.squircle {
+    width: 60px;
+    height: 60px;
+    border-radius: 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 2px solid rgba(0,0,0,0.15);
+    background: transparent;
+
+    position: relative; /* penting supaya tooltip muncul relatif ke icon */
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.squircle img {
+    width: 36px;
+    height: 36px;
+    filter: opacity(0.7);
+}
+
+.squircle:hover {
+    transform: scale(1.18);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.25);
+}
+
+.squircle:hover img {
+    filter: opacity(1);
+}
+
+/* tooltip default disembunyikan */
+.squircle .tooltip {
+    position: absolute;
+    bottom: -28px; /* jarak dari icon */
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.8);
+    color: #fff;
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    opacity: 0;
+    pointer-events: none; /* biar ga ganggu klik */
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* muncul pas hover */
+.squircle:hover .tooltip {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-4px); /* gerak sedikit ke atas */
+}
+
+/* muncul tooltip */
+.squircle:hover .tooltip {
+    opacity: 1;
+}
